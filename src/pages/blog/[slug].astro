@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Disclaimer from '../../components/Disclaimer.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../config/site';
 import { articleGraph } from '../../lib/seo';
@@ -103,6 +104,8 @@ const modified = isoDateTime(post.data.updatedDate ?? post.data.pubDate);
     }
 
     <Disclaimer />
+
+    <NewsletterCTA variant="compact" source="post" />
 
     <div class="mt-8">
       <h2 class="text-xs font-light uppercase tracking-[0.18em]">Etiquetas</h2>

@@ -112,6 +112,7 @@ const pages = [
   ['sobre.png', 'Sobre Fase Viva', 'La marca'],
   ['servicios.png', 'Servicios, más adelante', 'Próximamente'],
   ['contacto.png', 'Escribinos', 'Contacto'],
+  ['newsletter.png', 'Las próximas notas, en tu mail', 'Newsletter'],
 ];
 
 for (const [file, title, eyebrow] of pages) {
