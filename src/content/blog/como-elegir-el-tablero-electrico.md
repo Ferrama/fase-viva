@@ -60,4 +60,4 @@ Si la casa tiene señales de calor, cortes o empalmes raros, conviene leer antes
 
 En la puerta del gabinete, en los rótulos y en el espacio libre, el ahorro se paga después. También se paga en aceptar un tablero que nadie puede explicar. La prolijidad no es decoración: es la única manera de que, dentro de unos años, otra persona —o vos, de noche— pueda cortar lo correcto.
 
-Y si el trabajo tiene que quedar certificado, el papel no reemplaza este orden. El certificado dice que alguien habilitado se hizo cargo. El tablero tiene que poder mostrarse. Los dos temas se tocan en [el certificado de instalación en Córdoba](/blog/certificado-de-instalacion-electrica-en-cordoba/).
+Y si el trabajo tiene que quedar certificado, el papel no reemplaza este orden. El certificado dice que alguien se hizo cargo. El tablero tiene que poder mostrarse. Los dos temas se tocan en [el certificado de instalación](/blog/certificado-de-instalacion-electrica/).

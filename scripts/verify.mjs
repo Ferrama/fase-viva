@@ -10,8 +10,8 @@ const slugs = [
   'que-es-un-disyuntor-diferencial',
   'como-elegir-el-tablero-electrico',
   'domotica-para-tu-casa-por-donde-empezar',
-  'tormentas-de-verano-y-picos-de-tension-en-cordoba',
-  'certificado-de-instalacion-electrica-en-cordoba',
+  'tormentas-de-verano-y-picos-de-tension',
+  'certificado-de-instalacion-electrica',
 ];
 const categories = ['instalacion', 'seguridad', 'tableros', 'domotica', 'normativa'];
 const errors = [];
@@ -35,13 +35,15 @@ function expectIncludes(haystack, needle, label) {
 
 const home = await text('index.html');
 expectIncludes(home, 'lang="es-AR"', 'inicio');
-expectIncludes(home, '"@type":"Electrician"', 'inicio');
+expectIncludes(home, '"@type":"Organization"', 'inicio');
+expectIncludes(home, '"@type":"WebSite"', 'inicio');
 expectIncludes(home, `rel="canonical" href="${origin}/"`, 'inicio');
 expectIncludes(home, 'property="og:image"', 'inicio');
-expectIncludes(home, 'La ciudad y la provincia', 'inicio');
-expectIncludes(home, '"@type":"City"', 'inicio');
-expectIncludes(home, '"@type":"AdministrativeArea"', 'inicio');
+expectIncludes(home, 'Electricidad, seguridad y domótica', 'inicio');
 expectIncludes(home, 'Servicios (próximamente)', 'inicio');
+if (home.includes('"areaServed"') || home.includes('"@type":"City"') || home.includes('PostalAddress')) {
+  fail('El inicio publica un área o una dirección local');
+}
 if (home.includes('tel:') || home.includes('wa.me')) fail('El inicio publica un teléfono o WhatsApp');
 if (/"streetAddress"/.test(home)) fail('El inicio publica una calle');
 
@@ -127,24 +129,51 @@ const forbidden = [
   'Urca',
   'faseviva.com.ar',
   'matriculado',
+  'habilitado',
   'de desarrollador a electricista',
 ];
 
-async function walk(dir) {
+const localAnchor = new RegExp(
+  ['c[o\\u00f3]rdoba', 'cordob[e\\u00e9]s', 'ers' + 'ep', 'ep' + 'ec', '\\bcba\\b'].join('|'),
+  'i',
+);
+
+async function walk(dir, pattern) {
   const found = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...(await walk(path)));
-    else if (/\.(html|xml|txt)$/i.test(entry.name)) found.push(path);
+    if (entry.isDirectory()) found.push(...(await walk(path, pattern)));
+    else if (pattern.test(entry.name)) found.push(path);
   }
   return found;
 }
 
-for (const file of await walk(dist)) {
+for (const file of await walk(dist, /\.(html|xml|txt|json|webmanifest|js|css)$/i)) {
   const body = await readFile(file, 'utf8');
+  const label = relative(dist, file);
   for (const name of forbidden) {
-    if (body.includes(name)) fail(`${relative(dist, file)} menciona «${name}»`);
+    if (body.includes(name)) fail(`${label} menciona «${name}»`);
   }
+  if (localAnchor.test(body) || localAnchor.test(label)) {
+    fail(`${label} menciona un ancla local`);
+  }
+}
+
+const sourceRoots = ['src', 'public', 'scripts'];
+for (const folder of sourceRoots) {
+  for (const file of await walk(join(root, folder), /\.(astro|ts|mjs|md|mdx|json|webmanifest|css|svg)$/i)) {
+    const body = await readFile(file, 'utf8');
+    const label = relative(root, file);
+    if (label === 'scripts/verify.mjs') continue;
+    if (localAnchor.test(body) || localAnchor.test(label)) {
+      fail(`${label} menciona un ancla local`);
+    }
+  }
+}
+
+for (const extra of ['README.md', 'astro.config.mjs', 'package.json']) {
+  const body = await readFile(join(root, extra), 'utf8');
+  if (localAnchor.test(body)) fail(`${extra} menciona un ancla local`);
 }
 
 if (errors.length) {

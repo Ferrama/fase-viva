@@ -21,6 +21,6 @@ Copiala a un archivo nuevo, sin el guion bajo, y completá:
 - `draft`: `true` mientras no quieras publicarla. En el sitio construido, los borradores no salen.
 - `faq`: opcional. Si la usás, las preguntas se ven al final de la nota y también en los datos estructurados. El texto de la respuesta tiene que ser el mismo que querés mostrar.
 
-El cuerpo va en Markdown, en español de la Argentina, con voseo. Los enlaces internos llevan barra final, por ejemplo `/blog/que-es-un-disyuntor-diferencial/`.
+El cuerpo va en Markdown, en español de la Argentina, con voseo, para cualquier lector de habla hispana. No ancles la nota a una ciudad o a una provincia. Los enlaces internos llevan barra final, por ejemplo `/blog/que-es-un-disyuntor-diferencial/`.
 
 Después de guardar, `npm run build` regenera la imagen para compartir y el sitemap.

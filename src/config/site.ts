@@ -3,11 +3,8 @@ export const site = {
   tagline: 'Electricidad y domótica en fase',
   locale: 'es-AR',
   owner: 'Felipe Machado',
-  city: 'Córdoba',
-  region: 'Córdoba',
-  country: 'AR',
   description:
-    'Electricidad y domótica en fase. Guías claras para hogares de Córdoba: instalaciones, tableros, seguridad y domótica.',
+    'Electricidad y domótica en fase. Guías claras para hogares: instalaciones, tableros, seguridad y Home Assistant.',
 };
 
 /**
@@ -48,7 +45,7 @@ export const categories: Record<CategoryId, { label: string; description: string
   instalacion: {
     label: 'Instalación',
     description:
-      'Señales, criterios y decisiones para mirar la instalación eléctrica de una casa en Córdoba.',
+      'Señales, criterios y decisiones para mirar la instalación eléctrica de una casa.',
   },
   seguridad: {
     label: 'Seguridad',
@@ -68,7 +65,7 @@ export const categories: Record<CategoryId, { label: string; description: string
   normativa: {
     label: 'Normativa',
     description:
-      'Electricista habilitado y certificado de instalación en Córdoba, explicados para quien vive en la casa.',
+      'Certificado de instalación y criterios para entender un trámite eléctrico, explicados para quien vive en la casa.',
   },
 };
 
@@ -98,8 +95,8 @@ export const services = [
   },
   {
     title: 'Tormentas y sobretensión',
-    text: 'Cómo cuidar equipos y tablero cuando el verano cordobés corta la luz y la devuelve de golpe.',
-    href: '/blog/tormentas-de-verano-y-picos-de-tension-en-cordoba/',
+    text: 'Cómo cuidar equipos y tablero cuando el verano corta la luz y la devuelve de golpe.',
+    href: '/blog/tormentas-de-verano-y-picos-de-tension/',
   },
 ] as const;
 

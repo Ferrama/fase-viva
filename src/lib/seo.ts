@@ -1,5 +1,5 @@
 import { contact, isEmail, site, social, telHref } from '../config/site';
-import { categoryOf, isoInCordoba, postPath, type Post } from './posts';
+import { categoryOf, isoDateTime, postPath, type Post } from './posts';
 import { absoluteUrl } from './url';
 
 export type SeoProps = {
@@ -25,15 +25,15 @@ const publisherLogo = () => ({
   height: 512,
 });
 
-export function electricianGraph() {
+export function siteGraph() {
   const origin = absoluteUrl('/');
-  const business: Record<string, unknown> = {
-    '@type': 'Electrician',
-    '@id': `${origin}#negocio`,
+  const organization: Record<string, unknown> = {
+    '@type': 'Organization',
+    '@id': `${origin}#organizacion`,
     name: site.name,
     slogan: site.tagline,
     description:
-      'Fase Viva es una marca de electricidad y domótica en Córdoba, Argentina. Esta primera etapa es un blog para hogares de la ciudad y de la provincia; los servicios de obra se anuncian más adelante.',
+      'Fase Viva es una marca de electricidad, seguridad eléctrica, domótica y Home Assistant. Esta primera etapa es un blog para hogares; los servicios de obra se anuncian más adelante.',
     url: origin,
     image: absoluteUrl('/og/home.png'),
     logo: publisherLogo(),
@@ -42,35 +42,19 @@ export function electricianGraph() {
       name: site.owner,
       url: absoluteUrl('/sobre/'),
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: site.city,
-      addressRegion: site.region,
-      addressCountry: site.country,
-      ...(contact.streetAddress.trim() ? { streetAddress: contact.streetAddress.trim() } : {}),
-    },
-    areaServed: [
-      {
-        '@type': 'City',
-        name: site.city,
-        addressCountry: site.country,
-        containedInPlace: { '@type': 'AdministrativeArea', name: site.region, addressCountry: site.country },
-      },
-      { '@type': 'AdministrativeArea', name: site.region, addressCountry: site.country },
-    ],
     inLanguage: site.locale,
   };
 
   const email = contact.email.trim();
-  if (isEmail(email)) business.email = email;
+  if (isEmail(email)) organization.email = email;
   const phone = contact.phone.trim();
-  if (telHref(phone)) business.telephone = phone;
-  if (social.length) business.sameAs = social.map((item) => item.href);
+  if (telHref(phone)) organization.telephone = phone;
+  if (social.length) organization.sameAs = social.map((item) => item.href);
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      business,
+      organization,
       {
         '@type': 'WebSite',
         '@id': `${origin}#sitio`,
@@ -78,7 +62,7 @@ export function electricianGraph() {
         name: site.name,
         description: site.description,
         inLanguage: site.locale,
-        publisher: { '@id': `${origin}#negocio` },
+        publisher: { '@id': `${origin}#organizacion` },
       },
     ],
   };
@@ -86,8 +70,8 @@ export function electricianGraph() {
 
 export function articleGraph(post: Post) {
   const url = absoluteUrl(postPath(post.id));
-  const published = isoInCordoba(post.data.pubDate);
-  const modified = isoInCordoba(post.data.updatedDate ?? post.data.pubDate);
+  const published = isoDateTime(post.data.pubDate);
+  const modified = isoDateTime(post.data.updatedDate ?? post.data.pubDate);
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Article',
@@ -153,7 +137,7 @@ export function blogGraph(posts: Post[]) {
     '@type': 'Blog',
     name: 'Blog de Fase Viva',
     description:
-      'Notas de Fase Viva sobre electricidad y domótica para hogares de Córdoba.',
+      'Notas de Fase Viva sobre electricidad, seguridad eléctrica, domótica y Home Assistant.',
     url: absoluteUrl('/blog/'),
     inLanguage: site.locale,
     publisher: {
@@ -167,7 +151,7 @@ export function blogGraph(posts: Post[]) {
       headline: post.data.title,
       description: post.data.description,
       url: absoluteUrl(postPath(post.id)),
-      datePublished: isoInCordoba(post.data.pubDate),
+      datePublished: isoDateTime(post.data.pubDate),
       image: absoluteUrl(`/og/posts/${post.id}.png`),
     })),
   };
