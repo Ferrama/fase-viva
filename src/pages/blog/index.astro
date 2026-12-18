@@ -1,0 +1,75 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { categories, categoryIds } from '../../config/site';
+import { blogGraph } from '../../lib/seo';
+import { getPublishedPosts, tagIndex } from '../../lib/posts';
+import { serializeJsonLd } from '../../lib/url';
+
+const posts = await getPublishedPosts();
+const tags = tagIndex(posts);
+const description =
+  'Notas de Fase Viva sobre electricidad y domótica para hogares de Córdoba.';
+---
+
+<Base
+  title="Blog"
+  description={description}
+  image="/og/blog.png"
+  imageAlt="Blog de Fase Viva"
+  jsonLd={serializeJsonLd(blogGraph(posts))}
+>
+  <header class="measure py-12 md:py-16">
+    <p class="text-xs font-light uppercase tracking-[0.22em]">El blog</p>
+    <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
+    <h1 class="mt-5 text-4xl font-light tracking-tight md:text-5xl">Notas</h1>
+    <p class="mt-5 font-serif text-lg leading-relaxed">
+      Textos para leer antes de una obra, de una tormenta o de un trámite. Están agrupados por tema. Ninguno reemplaza la revisión de tu casa.
+    </p>
+  </header>
+
+  <div class="wrap pb-14">
+    <nav aria-label="Categorías" class="mb-8">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        <li>
+          <a
+            href="/blog/"
+            aria-current="page"
+            class="inline-flex min-h-11 items-center text-sm uppercase tracking-[0.14em] underline decoration-green underline-offset-8"
+          >
+            Todas
+          </a>
+        </li>
+        {
+          categoryIds.map((id) => (
+            <li>
+              <a
+                href={`/blog/categoria/${id}/`}
+                class="inline-flex min-h-11 items-center text-sm uppercase tracking-[0.14em] underline decoration-transparent underline-offset-8 hover:decoration-green"
+              >
+                {categories[id].label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <PostList posts={posts} />
+
+    <section class="mt-12" aria-labelledby="etiquetas">
+      <h2 id="etiquetas" class="text-xs font-light uppercase tracking-[0.22em]">Etiquetas</h2>
+      <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
+      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+        {
+          tags.map((tag) => (
+            <li>
+              <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`/blog/etiqueta/${tag.slug}/`}>
+                {tag.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

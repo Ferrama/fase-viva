@@ -1,0 +1,62 @@
+---
+import { nav, site, social } from '../config/site';
+---
+
+<footer class="site-footer mt-16 bg-green text-cream">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_0.8fr_1fr] md:py-16">
+    <div>
+      <img
+        src="/brand/logo-fondo-oscuro.svg"
+        alt="Fase Viva"
+        width="680"
+        height="432"
+        class="h-auto w-52"
+        decoding="async"
+      />
+      <p class="mt-5 max-w-sm font-serif text-lg leading-relaxed">
+        {site.tagline}. Una marca nueva en Córdoba: primero el blog, después la obra.
+      </p>
+    </div>
+    <nav aria-label="Pie">
+      <p class="text-xs font-light uppercase tracking-[0.18em]">Mapa</p>
+      <ul class="mt-4 space-y-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <p class="text-xs font-light uppercase tracking-[0.18em]">Córdoba</p>
+      <p class="mt-4 font-serif leading-relaxed">
+        Ciudad y provincia de Córdoba, Argentina. Los servicios de obra se anuncian más adelante.
+      </p>
+      <ul class="mt-4 space-y-2">
+        {
+          social.map((item) => (
+            <li>
+              <a href={item.href}>
+                {item.label}
+                <span class="sr-only"> {item.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4">
+        <a href="/rss.xml">Suscribirse por RSS</a>
+      </p>
+    </div>
+  </div>
+  <div class="border-t border-gold/60">
+    <div class="wrap flex flex-col gap-2 py-5 text-sm leading-relaxed md:flex-row md:items-end md:justify-between">
+      <p>© {new Date().getFullYear()} {site.name} · {site.owner} · Córdoba, Argentina</p>
+      <p class="max-w-md md:text-right">
+        La información del blog es general. No reemplaza la revisión de tu instalación ni la normativa del ERSeP.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { services } from '../config/site';
+
+const description =
+  'Los servicios de obra de Fase Viva todavía no están abiertos. Esta página cuenta qué va a cubrir, sin precios inventados.';
+---
+
+<Base
+  title="Servicios (próximamente)"
+  description={description}
+  image="/og/servicios.png"
+  imageAlt="Servicios de Fase Viva, próximamente"
+>
+  <article class="measure py-12 md:py-16">
+    <p class="text-xs font-light uppercase tracking-[0.22em]">Obra</p>
+    <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
+    <h1 class="mt-5 text-4xl font-light leading-tight tracking-tight md:text-5xl">Servicios (próximamente)</h1>
+    <p class="mt-5 font-serif text-lg leading-relaxed">
+      Los servicios de obra todavía no están abiertos. Esta página existe para contar qué va a cubrir Fase Viva, y para llevarte a una nota mientras tanto. No hay precios, porque no los vamos a inventar, y no hay un formulario: este sitio no guarda datos de quien lo lee.
+    </p>
+    <ul class="mt-10 space-y-8">
+      {
+        services.map((service) => (
+          <li class="border-t border-line pt-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="text-2xl font-light">{service.title}</h2>
+              <p class="text-xs font-light uppercase tracking-[0.16em] text-muted">Próximamente</p>
+            </div>
+            <p class="mt-3 font-serif text-lg leading-relaxed">{service.text}</p>
+            <a class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4" href={service.href}>
+              Leer la nota
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <section class="mt-12 border-t border-line pt-8">
+      <h2 class="text-2xl font-light">Trámites y certificados</h2>
+      <p class="mt-3 font-serif text-lg leading-relaxed">
+        No es un servicio publicado todavía. Sí hay una guía para entender qué pide Córdoba cuando hace falta un electricista habilitado.
+      </p>
+      <a
+        class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+        href="/blog/certificado-de-instalacion-electrica-en-cordoba/"
+      >
+        Leer sobre el certificado y el ERSeP
+      </a>
+    </section>
+    <p class="mt-10">
+      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/contacto/">
+        Contacto
+      </a>
+    </p>
+  </article>
+</Base>

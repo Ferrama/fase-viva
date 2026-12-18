@@ -1,0 +1,170 @@
+---
+import { render } from 'astro:content';
+import Disclaimer from '../../components/Disclaimer.astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { articleGraph } from '../../lib/seo';
+import {
+  categoryOf,
+  dateStamp,
+  formatDate,
+  getPublishedPosts,
+  isoInCordoba,
+  postPath,
+  readingMinutes,
+  relatedPosts,
+  slugify,
+} from '../../lib/posts';
+import { serializeJsonLd } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const posts = await getPublishedPosts();
+const index = posts.findIndex((item) => item.id === post.id);
+const newer = index > 0 ? posts[index - 1] : undefined;
+const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+const category = categoryOf(post.data.category);
+const related = relatedPosts(post, posts);
+const published = isoInCordoba(post.data.pubDate);
+const modified = isoInCordoba(post.data.updatedDate ?? post.data.pubDate);
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={`/og/posts/${post.id}.png`}
+  imageAlt={post.data.title}
+  type="article"
+  published={published}
+  modified={modified}
+  section={category.label}
+  tags={post.data.tags}
+  prev={older ? postPath(older.id) : undefined}
+  next={newer ? postPath(newer.id) : undefined}
+  jsonLd={serializeJsonLd(articleGraph(post))}
+>
+  <article class="measure py-10 md:py-14">
+    <nav aria-label="Migas" class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <li><a class="underline underline-offset-4" href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a class="underline underline-offset-4" href="/blog/">Blog</a></li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a class="underline underline-offset-4" href={`/blog/categoria/${post.data.category}/`}>
+            {category.label}
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-6">
+      <p class="text-xs font-light uppercase tracking-[0.18em]">{category.label}</p>
+      <h1 class="mt-3 text-3xl font-light leading-tight tracking-tight text-balance md:text-5xl">
+        {post.data.title}
+      </h1>
+      <p class="mt-5 font-serif text-lg leading-relaxed">{post.data.description}</p>
+      <p class="mt-4 text-sm text-muted">
+        <time datetime={dateStamp(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true"> · </span>
+        <span>{readingMinutes(post)} min de lectura</span>
+        <span aria-hidden="true"> · </span>
+        <a class="underline underline-offset-4" href="/sobre/">{site.owner}</a>
+      </p>
+    </header>
+
+    <div class="prose-fv mt-8">
+      <Content />
+    </div>
+
+    {
+      post.data.faq && post.data.faq.length > 0 && (
+        <section class="mt-12" aria-labelledby="preguntas">
+          <h2 id="preguntas" class="text-2xl font-light">Preguntas frecuentes</h2>
+          <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
+          <div class="mt-6 space-y-6">
+            {post.data.faq.map((item) => (
+              <div>
+                <h3 class="text-lg font-medium leading-snug">{item.q}</h3>
+                <p class="mt-2 font-serif leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <Disclaimer />
+
+    <div class="mt-8">
+      <h2 class="text-xs font-light uppercase tracking-[0.18em]">Etiquetas</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+        {
+          post.data.tags.map((tag) => (
+            <li>
+              <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`/blog/etiqueta/${slugify(tag)}/`}>
+                {tag}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="no-print border-t border-line" aria-labelledby="relacionadas">
+        <div class="measure py-12">
+          <h2 id="relacionadas" class="text-xs font-light uppercase tracking-[0.22em]">
+            Seguir leyendo
+          </h2>
+          <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
+          <ul class="mt-6 space-y-5">
+            {related.map((item) => (
+              <li>
+                <p class="text-xs uppercase tracking-[0.16em] text-muted">
+                  {categoryOf(item.data.category).label}
+                </p>
+                <a class="mt-1 inline-flex text-xl font-light underline decoration-green/30 underline-offset-4 hover:decoration-green" href={postPath(item.id)}>
+                  {item.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="no-print border-t border-line" aria-label="Notas anteriores y posteriores">
+    <div class="measure grid gap-6 py-8 sm:grid-cols-2">
+      {
+        older ? (
+          <a class="block min-h-11" href={postPath(older.id)}>
+            <span class="text-xs uppercase tracking-[0.16em] text-muted">Anterior</span>
+            <span class="mt-1 block font-light underline decoration-green/30 underline-offset-4">{older.data.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+      {
+        newer && (
+          <a class="block min-h-11 sm:text-right" href={postPath(newer.id)}>
+            <span class="text-xs uppercase tracking-[0.16em] text-muted">Más nueva</span>
+            <span class="mt-1 block font-light underline decoration-green/30 underline-offset-4">{newer.data.title}</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</Base>

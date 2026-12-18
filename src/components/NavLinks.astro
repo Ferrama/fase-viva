@@ -1,0 +1,36 @@
+---
+import { nav } from '../config/site';
+import { isCurrent } from '../lib/url';
+
+interface Props {
+  variant: 'row' | 'stack';
+}
+
+const { variant } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<ul class:list={[variant === 'row' ? 'flex items-center gap-x-6' : 'flex flex-col py-1']}>
+  {
+    nav.map((item) => {
+      const current = isCurrent(item.href, pathname);
+      return (
+        <li>
+          <a
+            href={item.href}
+            aria-current={current ? 'page' : undefined}
+            class:list={[
+              'font-light uppercase underline underline-offset-8',
+              variant === 'row'
+                ? 'inline-flex min-h-11 items-center text-sm tracking-[0.14em]'
+                : 'flex min-h-11 items-center px-3 text-sm tracking-[0.14em]',
+              current ? 'decoration-green' : 'decoration-transparent hover:decoration-green',
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
