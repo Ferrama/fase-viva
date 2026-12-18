@@ -8,3 +8,6 @@ public/icons/*.png
 npm-debug.log*
 .DS_Store
 *.log
+.vercel/
+newsletter-preview.html
+

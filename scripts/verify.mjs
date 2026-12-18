@@ -3,7 +3,9 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = join(root, 'dist');
+const distRoot = join(root, 'dist');
+const distClient = join(distRoot, 'client');
+const dist = (await readdir(distClient).catch(() => null)) ? distClient : distRoot;
 const origin = 'https://faseviva.com';
 const slugs = [
   'senales-de-que-tu-instalacion-electrica-pide-revision',
@@ -88,11 +90,20 @@ if (sitemapBody.includes('/404')) fail('El sitemap incluye la página 404');
 const missing = await text('404.html');
 expectIncludes(missing, 'noindex', '404');
 
-for (const page of ['sobre/index.html', 'servicios/index.html', 'contacto/index.html']) {
+for (const page of ['sobre/index.html', 'servicios/index.html', 'contacto/index.html', 'newsletter/index.html']) {
   const html = await text(page);
   expectIncludes(html, 'rel="canonical"', page);
   expectIncludes(html, 'lang="es-AR"', page);
 }
+expectIncludes(home, 'data-newsletter-form', 'inicio');
+expectIncludes(home, '/newsletter/', 'inicio');
+const newsletterPage = await text('newsletter/index.html');
+expectIncludes(newsletterPage, 'data-newsletter-form', 'newsletter');
+expectIncludes(newsletterPage, `rel="canonical" href="${origin}/newsletter/"`, 'newsletter');
+expectIncludes(sitemapBody, `${origin}/newsletter/`, 'sitemap');
+if (sitemapBody.includes('/api/')) fail('El sitemap incluye una ruta de API');
+const samplePost = await text(`blog/${slugs[0]}/index.html`);
+expectIncludes(samplePost, 'data-newsletter-form', slugs[0]);
 const contacto = await text('contacto/index.html');
 expectIncludes(contacto, 'mailto:hablemos@faseviva.com', 'contacto');
 expectIncludes(contacto, 'https://instagram.com/faseviva.ok', 'contacto');
@@ -171,7 +182,7 @@ for (const folder of sourceRoots) {
   }
 }
 
-for (const extra of ['README.md', 'astro.config.mjs', 'package.json']) {
+for (const extra of ['README.md', 'NEWSLETTER.md', 'astro.config.mjs', 'package.json']) {
   const body = await readFile(join(root, extra), 'utf8');
   if (localAnchor.test(body)) fail(`${extra} menciona un ancla local`);
 }

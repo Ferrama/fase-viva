@@ -13,17 +13,21 @@
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "og": "node scripts/generate-og.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "newsletter:send": "node scripts/send-newsletter.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.2",
     "@fontsource/outfit": "^5.2.8",
     "@fontsource/source-serif-4": "^5.2.9",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "marked": "^18.4.2",
+    "resend": "^6.49.0",
     "satori": "^0.19.1",
     "tailwindcss": "^4.3.5",
     "yaml": "^2.8.2"

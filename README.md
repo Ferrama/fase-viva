@@ -1,6 +1,6 @@
 # Fase Viva
 
-Blog estático de Fase Viva, marca de electricidad, domótica y Home Assistant de Felipe Machado. La primera etapa es contenido: las páginas de obra quedan como un avance, sin formularios ni datos de contacto inventados.
+Blog de Fase Viva, marca de electricidad, domótica y Home Assistant de Felipe Machado. Las páginas se publican estáticas. El newsletter usa dos rutas de servidor en Vercel. Las páginas de obra quedan como un avance, sin datos de contacto inventados.
 
 El sitio está en español de la Argentina, con Astro, Markdown y MDX.
 
@@ -80,7 +80,9 @@ npm run check     # tipos
 npm run verify    # revisa SEO del build: notas, sitemap, RSS, robots
 ```
 
-`dist/` es lo que se publica en un hosting estático. El comando de build es `npm run build` y la carpeta de salida es `dist`.
+El comando de build es `npm run build`. Las páginas salen estáticas. El newsletter necesita el adaptador de Vercel y las variables de `NEWSLETTER.md`.
+
+Para enviar una edición: `npm run newsletter:send -- --file src/content/newsletter/edicion-01.md --dry-run`.
 
 ## Dominio propio
 
@@ -91,4 +93,4 @@ npm run verify    # revisa SEO del build: notas, sitemap, RSS, robots
 5. La dirección canónica es `https://faseviva.com`. Redirigí `www.faseviva.com` y, si lo usás, `faseviva.com.ar` hacia esa. La redirección se hace en el DNS o en el hosting, no hace falta duplicar el contenido.
 6. Si construís para otra URL pública, reconstruí con `SITE_URL` apuntando a ella.
 
-El mismo `dist/` se puede servir desde otro hosting estático. En ese caso, el build es `npm run build`, la carpeta pública es `dist`, y el DNS se configura con las instrucciones de ese hosting.
+El sitio está pensado para Vercel: las páginas estáticas y las funciones del newsletter salen del mismo build. Si publicás solo archivos estáticos en otro hosting, el blog se ve, pero el formulario de suscripción no puede guardar correos.
