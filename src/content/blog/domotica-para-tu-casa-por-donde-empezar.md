@@ -44,6 +44,8 @@ No hay un sistema único que sirva para todas las casas. Hay familias, y se pued
 
 **Sistemas cableados, como KNX.** El cable de control viaja por los caños, junto con una lógica que se programa. Se decide casi siempre con la obra, porque después es tarde para pasar ese cable. Es el camino más estable y también el que más hay que proyectar. No es el primer compra-y-enchufá.
 
+Home Assistant entra en esta conversación como el lugar donde muchas casas juntan esas familias: luces, sensores y escenas en un solo tablero, sin atarte a una sola marca. No reemplaza el neutro, la caja ni las protecciones. Ordena lo que ya está bien instalado.
+
 Ninguno de estos nombres te ahorra el neutro, la caja profunda ni el lugar en el tablero.
 
 ## Lo que no vamos a prometer

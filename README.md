@@ -1,6 +1,6 @@
 # Fase Viva
 
-Blog estático de Fase Viva, marca de electricidad y domótica de Felipe Machado en Córdoba. La primera etapa es contenido: las páginas de obra quedan como un avance, sin formularios ni datos de contacto inventados.
+Blog estático de Fase Viva, marca de electricidad, domótica y Home Assistant de Felipe Machado. La primera etapa es contenido: las páginas de obra quedan como un avance, sin formularios ni datos de contacto inventados.
 
 El sitio está en español de la Argentina, con Astro, Markdown y MDX.
 
@@ -37,7 +37,7 @@ draft: false
 
 Categorías actuales: `instalacion`, `seguridad`, `tableros`, `domotica`, `normativa`. Para sumar una, agregala en `src/config/site.ts` y en el enum de `src/content.config.ts`.
 
-Las etiquetas se escriben como se leen (`Córdoba`, `disyuntor`). La URL se arma sola.
+Las etiquetas se escriben como se leen (`disyuntor`, `tablero`). La URL se arma sola.
 
 También podés usar `.mdx` si la nota necesita un componente. Para una guía de texto alcanza el Markdown.
 

@@ -3,19 +3,19 @@ import { categories, type CategoryId } from '../config/site';
 
 export type Post = CollectionEntry<'blog'>;
 
-export function asCordobaNoon(date: Date) {
+export function asStableNoon(date: Date) {
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 15, 0, 0));
 }
 
 export function dateStamp(date: Date) {
-  const stable = asCordobaNoon(date);
+  const stable = asStableNoon(date);
   const year = stable.getUTCFullYear();
   const month = String(stable.getUTCMonth() + 1).padStart(2, '0');
   const day = String(stable.getUTCDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
 
-export function isoInCordoba(date: Date) {
+export function isoDateTime(date: Date) {
   return `${dateStamp(date)}T12:00:00-03:00`;
 }
 
@@ -23,11 +23,11 @@ const longDate = new Intl.DateTimeFormat('es-AR', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
-  timeZone: 'America/Argentina/Cordoba',
+  timeZone: 'America/Argentina/Buenos_Aires',
 });
 
 export function formatDate(date: Date) {
-  return longDate.format(asCordobaNoon(date));
+  return longDate.format(asStableNoon(date));
 }
 
 export function slugify(value: string) {

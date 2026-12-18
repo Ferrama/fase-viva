@@ -51,6 +51,6 @@ Un diferencial general, que corta la casa entera, es mejor que nada. También es
 
 ## Lo que el diferencial no hace
 
-No evita que un cable se recaliente por sobrecarga. No frena un pico de tensión de una tormenta: para eso se habla de otra protección, en [tormentas y picos de tensión](/blog/tormentas-de-verano-y-picos-de-tension-en-cordoba/). No convierte en segura una instalación sin tierra. La tierra y el diferencial se ayudan: la fuga tiene un camino, y el aparato tiene algo que medir. Una sin la otra deja un hueco.
+No evita que un cable se recaliente por sobrecarga. No frena un pico de tensión de una tormenta: para eso se habla de otra protección, en [tormentas y picos de tensión](/blog/tormentas-de-verano-y-picos-de-tension/). No convierte en segura una instalación sin tierra. La tierra y el diferencial se ayudan: la fuga tiene un camino, y el aparato tiene algo que medir. Una sin la otra deja un hueco.
 
 Y no se reemplaza con una app. La domótica puede apagar luces y mover cortinas. No es la protección de las personas. Eso sigue siendo un aparato del tablero, elegido e instalado en serio.

@@ -9,7 +9,7 @@ import {
   dateStamp,
   formatDate,
   getPublishedPosts,
-  isoInCordoba,
+  isoDateTime,
   postPath,
   readingMinutes,
   relatedPosts,
@@ -33,8 +33,8 @@ const newer = index > 0 ? posts[index - 1] : undefined;
 const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
 const category = categoryOf(post.data.category);
 const related = relatedPosts(post, posts);
-const published = isoInCordoba(post.data.pubDate);
-const modified = isoInCordoba(post.data.updatedDate ?? post.data.pubDate);
+const published = isoDateTime(post.data.pubDate);
+const modified = isoDateTime(post.data.updatedDate ?? post.data.pubDate);
 ---
 
 <Base

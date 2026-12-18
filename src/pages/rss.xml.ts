@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 import { site } from '../config/site';
-import { asCordobaNoon, categoryOf, getPublishedPosts, postPath } from '../lib/posts';
+import { asStableNoon, categoryOf, getPublishedPosts, postPath } from '../lib/posts';
 
 export const GET: APIRoute = async (context) => {
   if (!context.site) {
@@ -17,7 +17,7 @@ export const GET: APIRoute = async (context) => {
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
-      pubDate: asCordobaNoon(post.data.pubDate),
+      pubDate: asStableNoon(post.data.pubDate),
       link: postPath(post.id),
       categories: [categoryOf(post.data.category).label, ...post.data.tags],
     })),
