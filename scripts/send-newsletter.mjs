@@ -78,13 +78,17 @@ function parseEdition(raw, file) {
 function markdownToHtml(markdown) {
   const html = marked.parse(markdown, { async: false });
   return String(html)
-    .replaceAll('<h2>', '<h2 style="margin:28px 0 10px;font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:22px;color:#1B423C;">')
-    .replaceAll('<h3>', '<h3 style="margin:22px 0 8px;font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:18px;color:#1B423C;">')
-    .replaceAll('<p>', '<p style="margin:0 0 16px;">')
-    .replaceAll('<ul>', '<ul style="margin:0 0 16px;padding-left:1.2rem;">')
-    .replaceAll('<ol>', '<ol style="margin:0 0 16px;padding-left:1.2rem;">')
-    .replaceAll('<a ', '<a style="color:#1B423C;" ')
-    .replaceAll('<blockquote>', '<blockquote style="margin:0 0 16px;padding-left:12px;border-left:2px solid #C3A063;">');
+    .replaceAll('<h2>', '<h2 style="margin:28px 0 10px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:22px;line-height:1.3;color:#1B423C;">')
+    .replaceAll('<h3>', '<h3 style="margin:22px 0 8px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:18px;line-height:1.35;color:#1B423C;">')
+    .replaceAll('<p>', '<p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.75;color:#2E4742;">')
+    .replaceAll('<ul>', '<ul style="margin:0 0 16px;padding-left:1.2rem;font-family:Arial,Helvetica,sans-serif;color:#2E4742;">')
+    .replaceAll('<ol>', '<ol style="margin:0 0 16px;padding-left:1.2rem;font-family:Arial,Helvetica,sans-serif;color:#2E4742;">')
+    .replaceAll('<strong>', '<strong style="font-weight:700;color:#17332F;">')
+    .replaceAll('<a ', '<a style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;text-decoration-thickness:2px;" ')
+    .replaceAll(
+      '<blockquote>',
+      '<blockquote style="margin:0 0 18px;padding:14px 16px;border-left:4px solid #C3A063;background:#FEFAF1;border-radius:0 12px 12px 0;font-family:Arial,Helvetica,sans-serif;">',
+    );
 }
 
 function editionHtml(edition, email) {

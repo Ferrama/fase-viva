@@ -6,6 +6,13 @@ category: instalacion
 tags:
   - revisión
 draft: true
+resumen:
+  - "Primer punto clave, concreto y accionable."
+  - "Segundo punto: qué conviene mirar o preguntar."
+  - "Tercer punto: qué no hacer, o cuándo pedir ayuda."
+faq:
+  - q: "¿Una pregunta que alguien haría de verdad?"
+    a: "Una respuesta clara, en voseo, sin inventar precios ni normas locales. Mínimo un par de oraciones útiles."
 ---
 
 Esta plantilla no se publica: el nombre del archivo empieza con `_` y además está marcada como borrador.
@@ -19,8 +26,17 @@ Copiala a un archivo nuevo, sin el guion bajo, y completá:
 - `category`: `instalacion`, `seguridad`, `tableros`, `domotica` o `normativa`. Si necesitás otra, agregala en `src/config/site.ts` y en `src/content.config.ts`.
 - `tags`: palabras cortas, con tildes si corresponden. La URL de la etiqueta se arma sola.
 - `draft`: `true` mientras no quieras publicarla. En el sitio construido, los borradores no salen.
-- `faq`: opcional. Si la usás, las preguntas se ven al final de la nota y también en los datos estructurados. El texto de la respuesta tiene que ser el mismo que querés mostrar.
+- `resumen` (o `summary`): lista de 3 a 6 viñetas para la caja «En resumen». Si lo omitís, se usa `description`.
+- `faq`: opcional. Si la usás, las preguntas se ven al final como acordeón y también en los datos estructurados. El texto de la respuesta tiene que ser el mismo que querés mostrar.
 
-El cuerpo va en Markdown, en español de la Argentina, con voseo, para cualquier lector de habla hispana. No ancles la nota a una ciudad o a una provincia. Los enlaces internos llevan barra final, por ejemplo `/blog/que-es-un-disyuntor-diferencial/`.
+## Cómo escribir el cuerpo
+
+Usá `##` para cada sección principal (la UI las numera sola: 01, 02…). Preferí párrafos cortos, **negritas en las frases clave**, tablas cuando compares criterios, y callouts así:
+
+> **Ojo:** una advertencia concreta, sin dramatismo inventado.
+
+> **Dato práctico:** un tip que se pueda aplicar hoy.
+
+El cuerpo va en Markdown, en español de la Argentina, con voseo, para cualquier lector de habla hispana. No ancles la nota a una ciudad o a una provincia. No uses «matriculado» ni «habilitado». No menciones nombres personales ni títulos de oficio en el texto. Los enlaces internos llevan barra final, por ejemplo `/blog/que-es-un-disyuntor-diferencial/`.
 
 Después de guardar, `npm run build` regenera la imagen para compartir y el sitemap.

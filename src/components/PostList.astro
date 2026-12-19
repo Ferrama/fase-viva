@@ -12,41 +12,40 @@ const Title = titleTag;
 
 {
   posts.length === 0 ? (
-    <p class="border-y border-line py-8 font-serif text-lg">Todavía no hay notas en esta lista.</p>
+    <p class="rounded-2xl border border-line bg-cream/60 px-5 py-8 text-lg text-muted">
+      Todavía no hay notas en esta lista.
+    </p>
   ) : (
-    <ol class="border-y border-line">
+    <ul class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {posts.map((post) => {
         const category = categoryOf(post.data.category);
         return (
-          <li class="border-b border-line py-6 last:border-b-0 md:py-8">
-            <article class="grid gap-3 md:grid-cols-[11rem_1fr] md:gap-10">
-              <div class="flex items-baseline justify-between gap-4 md:block">
-                <a
-                  class="text-xs font-light uppercase tracking-[0.16em] underline decoration-gold underline-offset-4"
-                  href={`/blog/categoria/${post.data.category}/`}
-                >
-                  {category.label}
-                </a>
-                <p class="text-sm text-muted md:mt-2">
+          <li>
+            <a class="post-card" href={postPath(post.id)}>
+              <div class="post-card__media">
+                <img
+                  src={`/og/posts/${post.id}.png`}
+                  alt=""
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="post-card__body">
+                <span class="pill w-fit">{category.label}</span>
+                <Title class="post-card__title">{post.data.title}</Title>
+                <p class="post-card__excerpt">{post.data.description}</p>
+                <p class="post-card__meta">
                   <time datetime={dateStamp(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                  <span aria-hidden="true"> · </span>
+                  <span>{readingMinutes(post)} min</span>
                 </p>
               </div>
-              <div>
-                <Title class="text-2xl font-light leading-snug tracking-tight md:text-[1.75rem]">
-                  <a
-                    class="underline decoration-green/30 underline-offset-4 hover:decoration-green"
-                    href={postPath(post.id)}
-                  >
-                    {post.data.title}
-                  </a>
-                </Title>
-                <p class="mt-2 font-serif text-[1.05rem] leading-relaxed text-muted">{post.data.description}</p>
-                <p class="mt-3 text-sm text-muted">{readingMinutes(post)} min de lectura</p>
-              </div>
-            </article>
+            </a>
           </li>
         );
       })}
-    </ol>
+    </ul>
   )
 }

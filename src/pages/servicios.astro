@@ -12,43 +12,51 @@ const description =
   image="/og/servicios.png"
   imageAlt="Servicios de Fase Viva, próximamente"
 >
-  <article class="measure py-12 md:py-16">
-    <p class="text-xs font-light uppercase tracking-[0.22em]">Obra</p>
-    <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
-    <h1 class="mt-5 text-4xl font-light leading-tight tracking-tight md:text-5xl">Servicios (próximamente)</h1>
-    <p class="mt-5 font-serif text-lg leading-relaxed">
+  <article class="measure py-12 md:py-14">
+    <p class="kicker">Obra</p>
+    <span class="rule-gold mt-3" aria-hidden="true"></span>
+    <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight text-green md:text-5xl">
+      Servicios (próximamente)
+    </h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted">
       Los servicios de obra todavía no están abiertos. Esta página existe para contar qué va a cubrir Fase Viva, y para llevarte a una nota mientras tanto. No hay precios, porque no los vamos a inventar, y esta página no tiene formulario.
     </p>
-    <ul class="mt-10 space-y-8">
+    <ul class="mt-10 space-y-4">
       {
         services.map((service) => (
-          <li class="border-t border-line pt-6">
+          <li class="rounded-2xl border border-line bg-white p-5 md:p-6">
             <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 class="text-2xl font-light">{service.title}</h2>
-              <p class="text-xs font-light uppercase tracking-[0.16em] text-muted">Próximamente</p>
+              <h2 class="text-2xl font-bold text-green">{service.title}</h2>
+              <p class="pill">Próximamente</p>
             </div>
-            <p class="mt-3 font-serif text-lg leading-relaxed">{service.text}</p>
-            <a class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4" href={service.href}>
+            <p class="mt-3 text-lg leading-relaxed text-muted">{service.text}</p>
+            <a
+              class="mt-3 inline-flex min-h-11 items-center font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
+              href={service.href}
+            >
               Leer la nota
             </a>
           </li>
         ))
       }
     </ul>
-    <section class="mt-12 border-t border-line pt-8">
-      <h2 class="text-2xl font-light">Trámites y certificados</h2>
-      <p class="mt-3 font-serif text-lg leading-relaxed">
+    <section class="mt-10 rounded-2xl border border-line bg-cream/60 p-5 md:p-6">
+      <h2 class="text-2xl font-bold text-green">Trámites y certificados</h2>
+      <p class="mt-3 text-lg leading-relaxed text-muted">
         No es un servicio publicado todavía. Sí hay una guía para entender qué es un certificado de instalación y qué conviene preguntar antes de firmar un papel.
       </p>
       <a
-        class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+        class="mt-3 inline-flex min-h-11 items-center font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
         href="/blog/certificado-de-instalacion-electrica/"
       >
         Leer sobre el certificado de instalación
       </a>
     </section>
     <p class="mt-10">
-      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/contacto/">
+      <a
+        class="inline-flex min-h-11 items-center font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
+        href="/contacto/"
+      >
         Contacto
       </a>
     </p>

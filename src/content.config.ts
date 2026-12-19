@@ -16,6 +16,8 @@ const blog = defineCollection({
     category: z.enum(['instalacion', 'seguridad', 'tableros', 'domotica', 'normativa']),
     tags: z.array(z.string().min(2)).min(1).max(8),
     draft: z.boolean().default(false),
+    resumen: z.union([z.string().min(20), z.array(z.string().min(8)).min(1).max(8)]).optional(),
+    summary: z.union([z.string().min(20), z.array(z.string().min(8)).min(1).max(8)]).optional(),
     faq: z
       .array(
         z.object({
