@@ -14,6 +14,7 @@ const slugs = [
   'domotica-para-tu-casa-por-donde-empezar',
   'tormentas-de-verano-y-picos-de-tension',
   'certificado-de-instalacion-electrica',
+  'novedades-domotica-diciembre-2026',
 ];
 const categories = ['instalacion', 'seguridad', 'tableros', 'domotica', 'normativa'];
 const errors = [];
