@@ -6,7 +6,7 @@ date: 2026-12-18
 
 Esta plantilla no se publica en el blog. Copiala a un archivo nuevo, por ejemplo `edicion-01.md`, y completá el frontmatter.
 
-Escribí el cuerpo en Markdown, con voseo. El script `npm run newsletter:send` arma el HTML con la identidad de Fase Viva y agrega el pie con el enlace de baja.
+Escribí el cuerpo en Markdown, con voseo y voz de marca (Fase Viva / nosotros / impersonal). Evitá la primera persona singular. El script `npm run newsletter:send` arma el HTML con la identidad de Fase Viva y agrega el pie con el enlace de baja.
 
 ## Un tema para abrir
 

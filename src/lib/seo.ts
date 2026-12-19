@@ -33,7 +33,7 @@ export function siteGraph() {
     name: site.name,
     slogan: site.tagline,
     description:
-      'Fase Viva es una marca de electricidad, seguridad eléctrica, domótica y Home Assistant. Esta primera etapa es un blog para hogares; los servicios de obra se anuncian más adelante.',
+      'Fase Viva combina electricidad residencial, ingeniería de software y domótica. Esta primera etapa es un blog para hogares; los servicios de obra se anuncian más adelante.',
     url: origin,
     image: absoluteUrl('/og/home.png'),
     logo: publisherLogo(),
@@ -82,7 +82,7 @@ export function articleGraph(post: Post) {
       keywords: post.data.tags.join(', '),
       author: {
         '@type': 'Organization',
-        name: site.name,
+        name: 'Equipo de Fase Viva',
         url: absoluteUrl('/'),
       },
       publisher: {
@@ -132,7 +132,7 @@ export function blogGraph(posts: Post[]) {
     '@type': 'Blog',
     name: 'Blog de Fase Viva',
     description:
-      'Notas de Fase Viva sobre electricidad, seguridad eléctrica, domótica y Home Assistant.',
+      'Notas del equipo de Fase Viva sobre electricidad, seguridad eléctrica, domótica y Home Assistant.',
     url: absoluteUrl('/blog/'),
     inLanguage: site.locale,
     publisher: {

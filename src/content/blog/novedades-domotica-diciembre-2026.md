@@ -10,6 +10,11 @@ tags:
   - ESPHome
   - energía
 draft: false
+resumen:
+  - "WAGO entró a Works with Home Assistant con seis módulos Matter locales (relé 16 A, relé 6 A y control de persianas)."
+  - "Home Assistant 2026.12.2 es un parche crítico: actualizalo este fin de semana, también Supervisor y proyectos relacionados."
+  - "ESPHome 2026.12 recupera el YAML desde el dispositivo; llevá Home Assistant a 2026.9+ antes de actualizar placas."
+  - "El panel de Energía de 2026.12 usa flujos medidos de batería y avisa medidores olvidados."
 faq:
   - q: "¿Tengo que actualizar Home Assistant si no uso WAGO?"
     a: "Sí, si estás en 2026.12.1 o una versión anterior. El 11 de diciembre salió Home Assistant 2026.12.2 por vulnerabilidades críticas en orjson. En Home Assistant OS: Ajustes, menú de tres puntos, Buscar actualizaciones. En Container: actualizá la imagen a 2026.12.2."
@@ -19,7 +24,7 @@ faq:
     a: "Primero llevá Home Assistant a 2026.9.0 o superior. Si actualizás los dispositivos ESPHome con una versión anterior, Home Assistant recrea todas las entidades de esos dispositivos."
 ---
 
-Diciembre dejó cuatro novedades que se tocan en una casa con Home Assistant: hardware de obra que habla Matter en local, un parche de seguridad que conviene instalar este fin de semana, una versión de ESPHome que recupera configuraciones perdidas, y un panel de Energía que deja de adivinar lo que la batería ya mide. Esta nota junta lo publicado, con las fuentes oficiales, y baja cada punto a lo que podés hacer vos.
+Diciembre dejó cuatro novedades que se tocan en una casa con Home Assistant: hardware de obra que habla Matter en local, un parche de seguridad que conviene instalar este fin de semana, una versión de ESPHome que recupera configuraciones perdidas, y un panel de Energía que deja de adivinar lo que la batería ya mide. En Fase Viva juntamos lo publicado, con las fuentes oficiales, y bajamos cada punto a lo que podés hacer vos.
 
 Si todavía estás armando el criterio de la casa —escenas, neutro, caja, red—, empezá por [domótica para tu casa: por dónde empezar](/blog/domotica-para-tu-casa-por-donde-empezar/). Lo de abajo asume que ya hay un servidor, o que estás por sumar módulos detrás de una llave.
 

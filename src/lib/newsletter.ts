@@ -177,7 +177,7 @@ export async function subscribeContact(input: SubscribeInput, requestUrl: string
           ok: true,
           already: false,
           welcome: false,
-          message: 'Listo. Ya estás en el newsletter. Si no ves el correo de bienvenida, revisá spam.',
+          message: 'Listo. Te damos la bienvenida al newsletter. Si no ves el correo, revisá spam.',
         },
       };
     }
@@ -188,7 +188,7 @@ export async function subscribeContact(input: SubscribeInput, requestUrl: string
         ok: true,
         already: false,
         welcome: true,
-        message: 'Listo. Ya estás en el newsletter. Revisá tu correo: te mandamos la bienvenida.',
+        message: 'Listo. Te damos la bienvenida al newsletter. Revisá tu correo: te mandamos el mensaje de inicio.',
       },
     };
   } catch {

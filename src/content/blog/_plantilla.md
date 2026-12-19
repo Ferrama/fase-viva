@@ -39,4 +39,8 @@ Usá `##` para cada sección principal (la UI las numera sola: 01, 02…). Prefe
 
 El cuerpo va en Markdown, en español de la Argentina, con voseo, para cualquier lector de habla hispana. No ancles la nota a una ciudad o a una provincia. No uses «matriculado» ni «habilitado». No menciones nombres personales ni títulos de oficio en el texto. Los enlaces internos llevan barra final, por ejemplo `/blog/que-es-un-disyuntor-diferencial/`.
 
+## Voz de marca
+
+Escribí como **Fase Viva** / el equipo: «en Fase Viva», «recomendamos», «vemos seguido», o tono impersonal con voseo («si querés…», «conviene…»). Evitá la primera persona singular («yo», «soy», «me pasó», «armé», «en mi casa», «mi experiencia»). El sitio y el blog hablan como empresa; la presencia personal queda para las redes.
+
 Después de guardar, `npm run build` regenera la imagen para compartir y el sitemap.

@@ -158,7 +158,7 @@ export function welcomeEmail({ email, name, origin }) {
   const firstName = String(name || '').trim();
   const baja = unsubscribeUrl(email, origin);
   const bodyHtml = `
-    <p style="margin:0 0 16px;">Gracias por sumarte al newsletter de Fase Viva.</p>
+    <p style="margin:0 0 16px;">¡Te damos la bienvenida al newsletter de Fase Viva!</p>
     <p style="margin:0 0 16px;">Vas a recibir guías prácticas de electricidad, seguridad eléctrica, domótica y Home Assistant. Textos claros, sin humo y sin spam.</p>
     <p style="margin:0 0 22px;">Mientras tanto, podés leer el blog, seguirnos en Instagram <a href="${NEWSLETTER_INSTAGRAM}" style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;">@faseviva.ok</a> y en YouTube <a href="${NEWSLETTER_YOUTUBE}" style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;">@fasevivaok</a>.</p>
     <p style="margin:0 0 8px;">
@@ -167,7 +167,7 @@ export function welcomeEmail({ email, name, origin }) {
     <p style="margin:18px 0 0;font-size:14px;color:#5B6F69;">Si en algún momento no querés seguir, te das de baja en un clic.</p>
   `;
   const html = wrapEmailHtml({
-    previewText: 'Ya estás en el newsletter de Fase Viva.',
+    previewText: '¡Te damos la bienvenida al newsletter de Fase Viva!',
     bodyHtml,
     unsubscribeHref: baja,
     greetingName: firstName,
@@ -175,7 +175,7 @@ export function welcomeEmail({ email, name, origin }) {
   const text = [
     firstName ? `Hola ${firstName},` : 'Hola,',
     '',
-    'Gracias por sumarte al newsletter de Fase Viva.',
+    '¡Te damos la bienvenida al newsletter de Fase Viva!',
     'Vas a recibir guías prácticas de electricidad, seguridad eléctrica, domótica y Home Assistant. Textos claros, sin humo y sin spam.',
     '',
     `Blog: ${NEWSLETTER_SITE}/blog/`,
@@ -188,7 +188,7 @@ export function welcomeEmail({ email, name, origin }) {
   return {
     from: NEWSLETTER_FROM,
     to: normalizeEmail(email),
-    subject: 'Ya estás en el newsletter de Fase Viva',
+    subject: '¡Te damos la bienvenida al newsletter de Fase Viva!',
     html,
     text,
     headers: {

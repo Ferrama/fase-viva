@@ -1,6 +1,6 @@
 # Fase Viva
 
-Blog de Fase Viva, marca de electricidad, domótica y Home Assistant de Felipe Machado. Las páginas se publican estáticas. El newsletter usa dos rutas de servidor en Vercel. Las páginas de obra quedan como un avance, sin datos de contacto inventados.
+Blog de Fase Viva, marca de electricidad, domótica y Home Assistant. Las páginas se publican estáticas. El newsletter usa dos rutas de servidor en Vercel. Las páginas de obra quedan como un avance, sin datos de contacto inventados.
 
 El sitio está en español de la Argentina, con Astro, Markdown y MDX.
 

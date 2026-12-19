@@ -143,6 +143,12 @@ const forbidden = [
   'matriculado',
   'habilitado',
   'de desarrollador a electricista',
+  'Felipe',
+  'felipe',
+  'Machado',
+  'machado',
+  '"@type":"Person"',
+  "'@type': 'Person'",
 ];
 
 const localAnchor = new RegExp(
@@ -171,6 +177,7 @@ for (const file of await walk(dist, /\.(html|xml|txt|json|webmanifest|js|css)$/i
   }
 }
 
+const personalName = /felipe|machado/i;
 const sourceRoots = ['src', 'public', 'scripts'];
 for (const folder of sourceRoots) {
   for (const file of await walk(join(root, folder), /\.(astro|ts|mjs|md|mdx|json|webmanifest|css|svg)$/i)) {
@@ -180,12 +187,16 @@ for (const folder of sourceRoots) {
     if (localAnchor.test(body) || localAnchor.test(label)) {
       fail(`${label} menciona un ancla local`);
     }
+    if (personalName.test(body)) {
+      fail(`${label} menciona un nombre personal`);
+    }
   }
 }
 
 for (const extra of ['README.md', 'NEWSLETTER.md', 'astro.config.mjs', 'package.json']) {
   const body = await readFile(join(root, extra), 'utf8');
   if (localAnchor.test(body)) fail(`${extra} menciona un ancla local`);
+  if (personalName.test(body)) fail(`${extra} menciona un nombre personal`);
 }
 
 if (errors.length) {
