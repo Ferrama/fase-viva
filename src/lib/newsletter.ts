@@ -249,22 +249,25 @@ export function unsubscribePage(options: { ok: boolean; message: string }) {
     <meta name="robots" content="noindex, follow" />
     <title>${title} · Fase Viva</title>
     <style>
-      body { margin: 0; background: #FEFAF1; color: #1B423C; font-family: Outfit, ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #FFFFFF; color: #17332F; font-family: Inter, Arial, Helvetica, sans-serif; }
       main { width: min(100% - 2.5rem, 42rem); margin: 0 auto; padding: 4rem 0; }
-      p.kicker { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 300; }
+      p.kicker { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: #5B6F69; }
       .rule { display: block; width: 2.5rem; height: 1px; background: #C3A063; margin: 0.75rem 0 1.25rem; }
-      h1 { font-weight: 300; font-size: 2.25rem; letter-spacing: -0.02em; }
-      p { font-family: "Source Serif 4", Palatino, Georgia, serif; font-size: 1.125rem; line-height: 1.7; }
-      a { color: #1B423C; }
+      h1 { font-weight: 700; font-size: 2.25rem; letter-spacing: -0.02em; color: #1B423C; }
+      p { font-size: 1.0625rem; line-height: 1.75; color: #2E4742; }
+      a { color: #1B423C; font-weight: 600; text-decoration-color: #C3A063; text-underline-offset: 0.18em; }
+      .card { border: 1px solid #E7E2D6; border-radius: 16px; padding: 1.5rem; background: #FEFAF1; }
     </style>
   </head>
   <body>
     <main>
-      <p class="kicker">Newsletter</p>
-      <span class="rule" aria-hidden="true"></span>
-      <h1>${title}</h1>
-      <p>${options.message}</p>
-      <p><a href="/">Volver al inicio</a> · <a href="/newsletter/">Newsletter</a></p>
+      <div class="card">
+        <p class="kicker">Newsletter</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h1>${title}</h1>
+        <p>${options.message}</p>
+        <p><a href="/">Volver al inicio</a> · <a href="/newsletter/">Newsletter</a></p>
+      </div>
     </main>
   </body>
 </html>`;

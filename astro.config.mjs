@@ -3,7 +3,9 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
+import { unified } from '@astrojs/markdown-remark';
 import { resolveSiteUrl } from './scripts/site-url.mjs';
+import { rehypeWrapTables } from './src/lib/rehype-wrap-tables.mjs';
 
 const site = resolveSiteUrl();
 
@@ -12,6 +14,11 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'always',
+  markdown: {
+    processor: unified({
+      rehypePlugins: [rehypeWrapTables],
+    }),
+  },
   integrations: [
     mdx(),
     sitemap({
@@ -26,3 +33,4 @@ export default defineConfig({
   },
   compressHTML: true,
 });
+

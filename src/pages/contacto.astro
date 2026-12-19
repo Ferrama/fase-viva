@@ -8,22 +8,25 @@ const description =
 ---
 
 <Base title="Contacto" description={description} image="/og/contacto.png" imageAlt="Contacto de Fase Viva">
-  <article class="measure py-12 md:py-16">
-    <p class="text-xs font-light uppercase tracking-[0.22em]">Contacto</p>
-    <span class="mt-3 block h-px w-10 bg-gold" aria-hidden="true"></span>
-    <h1 class="mt-5 text-4xl font-light tracking-tight md:text-5xl">Escribinos</h1>
-    <div class="mt-6 space-y-4 font-serif text-lg leading-relaxed">
+  <article class="measure py-12 md:py-14">
+    <p class="kicker">Contacto</p>
+    <span class="rule-gold mt-3" aria-hidden="true"></span>
+    <h1 class="mt-5 text-4xl font-bold tracking-tight text-green md:text-5xl">Escribinos</h1>
+    <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
       <p>
         Podés escribir a Fase Viva. Los servicios de obra todavía no están abiertos. Esta página no tiene formulario: nada de lo que leés se envía solo, y el sitio no te pide una cuenta.
       </p>
     </div>
     {
       channels.length > 0 && (
-        <ul class="mt-8 space-y-4">
+        <ul class="mt-8 space-y-3">
           {channels.map((channel) => (
-            <li class="border-t border-line pt-4">
-              <p class="text-xs font-light uppercase tracking-[0.16em]">{channel.label}</p>
-              <a class="mt-1 inline-flex min-h-11 items-center text-lg underline underline-offset-4" href={channel.href}>
+            <li class="rounded-2xl border border-line bg-white p-5">
+              <p class="kicker">{channel.label}</p>
+              <a
+                class="mt-2 inline-flex min-h-11 items-center text-lg font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
+                href={channel.href}
+              >
                 {channel.text}
               </a>
             </li>
@@ -33,11 +36,14 @@ const description =
     }
     {
       social.length > 0 && (
-        <ul class="mt-4 space-y-4">
+        <ul class="mt-3 space-y-3">
           {social.map((item) => (
-            <li class="border-t border-line pt-4">
-              <p class="text-xs font-light uppercase tracking-[0.16em]">{item.label}</p>
-              <a class="mt-1 inline-flex min-h-11 items-center text-lg underline underline-offset-4" href={item.href}>
+            <li class="rounded-2xl border border-line bg-white p-5">
+              <p class="kicker">{item.label}</p>
+              <a
+                class="mt-2 inline-flex min-h-11 items-center text-lg font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
+                href={item.href}
+              >
                 {item.handle}
               </a>
             </li>
@@ -45,7 +51,7 @@ const description =
         </ul>
       )
     }
-    <div class="mt-6 space-y-4 font-serif text-lg leading-relaxed">
+    <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
       {
         !contact.streetAddress.trim() && (
           <p>El teléfono, el WhatsApp y la dirección no se publican. No usamos datos de mentira.</p>
@@ -55,7 +61,12 @@ const description =
       <p>Mientras tanto, las notas están para leerlas con tiempo.</p>
     </div>
     <p class="mt-8">
-      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/blog/">Ir al blog</a>
+      <a
+        class="inline-flex min-h-11 items-center font-semibold text-green underline decoration-gold decoration-2 underline-offset-4"
+        href="/blog/"
+      >
+        Ir al blog
+      </a>
     </p>
   </article>
 </Base>

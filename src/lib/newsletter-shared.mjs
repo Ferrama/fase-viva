@@ -98,8 +98,8 @@ export function wrapEmailHtml({ previewText, bodyHtml, unsubscribeHref, greeting
       : escapeHtml(unsubscribeHref)
     : '';
   const baja = bajaHref
-    ? `<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#3e534d;">Si no querés recibir más estos correos, <a href="${bajaHref}" style="color:#1B423C;">date de baja acá</a>.</p>`
-    : `<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#3e534d;">Si no querés recibir más estos correos, usá el enlace de baja de este mensaje.</p>`;
+    ? `<p style="margin:16px 0 0;font-size:13px;line-height:1.55;color:#5B6F69;">Si no querés recibir más estos correos, <a href="${bajaHref}" style="color:#1B423C;font-weight:600;">date de baja acá</a>.</p>`
+    : `<p style="margin:16px 0 0;font-size:13px;line-height:1.55;color:#5B6F69;">Si no querés recibir más estos correos, usá el enlace de baja de este mensaje.</p>`;
 
   return `<!doctype html>
 <html lang="es-AR">
@@ -108,34 +108,36 @@ export function wrapEmailHtml({ previewText, bodyHtml, unsubscribeHref, greeting
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fase Viva</title>
   </head>
-  <body style="margin:0;padding:0;background:#FEFAF1;color:#1B423C;">
+  <body style="margin:0;padding:0;background:#F7F5EF;color:#17332F;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${preview}</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FEFAF1;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F5EF;">
       <tr>
-        <td align="center" style="padding:24px 12px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FEFAF1;border:1px solid #e4dccb;">
+        <td align="center" style="padding:28px 14px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E7E2D6;border-radius:16px;overflow:hidden;">
             <tr>
-              <td style="height:10px;background:#1B423C;font-size:0;line-height:0;">&nbsp;</td>
+              <td style="height:12px;background:#1B423C;font-size:0;line-height:0;">&nbsp;</td>
             </tr>
             <tr>
               <td style="height:4px;background:#C3A063;font-size:0;line-height:0;">&nbsp;</td>
             </tr>
             <tr>
-              <td style="padding:28px 28px 8px;font-family:Georgia,'Times New Roman',serif;">
-                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#1B423C;">Fase Viva</p>
-                <p style="margin:18px 0 0;font-size:16px;line-height:1.6;">${greeting}</p>
+              <td style="padding:28px 28px 10px;font-family:Arial,Helvetica,sans-serif;">
+                <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#1B423C;">Fase Viva</p>
+                <p style="margin:6px 0 0;font-size:13px;color:#9A7A3E;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;">Newsletter</p>
+                <p style="margin:22px 0 0;font-size:17px;line-height:1.6;color:#2E4742;">${greeting}</p>
               </td>
             </tr>
             <tr>
-              <td style="padding:8px 28px 28px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#1B423C;">
+              <td style="padding:6px 28px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.75;color:#2E4742;">
                 ${bodyHtml}
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 28px 28px;border-top:1px solid #e4dccb;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#3e534d;">
-                <p style="margin:0;">Fase Viva · Electricidad, seguridad eléctrica, domótica y Home Assistant.</p>
-                <p style="margin:10px 0 0;">
-                  <a href="${NEWSLETTER_SITE}" style="color:#1B423C;">faseviva.com</a>
+              <td style="padding:22px 28px 28px;border-top:1px solid #E7E2D6;background:#FEFAF1;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#5B6F69;">
+                <p style="margin:0;font-weight:600;color:#1B423C;">Fase Viva</p>
+                <p style="margin:6px 0 0;">Electricidad, seguridad eléctrica, domótica y Home Assistant.</p>
+                <p style="margin:12px 0 0;">
+                  <a href="${NEWSLETTER_SITE}" style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;">faseviva.com</a>
                   ·
                   <a href="${NEWSLETTER_INSTAGRAM}" style="color:#1B423C;">Instagram @faseviva.ok</a>
                   ·
@@ -158,8 +160,11 @@ export function welcomeEmail({ email, name, origin }) {
   const bodyHtml = `
     <p style="margin:0 0 16px;">Gracias por sumarte al newsletter de Fase Viva.</p>
     <p style="margin:0 0 16px;">Vas a recibir guías prácticas de electricidad, seguridad eléctrica, domótica y Home Assistant. Textos claros, sin humo y sin spam.</p>
-    <p style="margin:0 0 16px;">Mientras tanto, podés leer el blog en <a href="${NEWSLETTER_SITE}" style="color:#1B423C;">faseviva.com</a>, seguirnos en Instagram <a href="${NEWSLETTER_INSTAGRAM}" style="color:#1B423C;">@faseviva.ok</a> y en YouTube <a href="${NEWSLETTER_YOUTUBE}" style="color:#1B423C;">@fasevivaok</a>.</p>
-    <p style="margin:0;">Si en algún momento no querés seguir, te das de baja en un clic.</p>
+    <p style="margin:0 0 22px;">Mientras tanto, podés leer el blog, seguirnos en Instagram <a href="${NEWSLETTER_INSTAGRAM}" style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;">@faseviva.ok</a> y en YouTube <a href="${NEWSLETTER_YOUTUBE}" style="color:#1B423C;font-weight:600;text-decoration:underline;text-decoration-color:#C3A063;">@fasevivaok</a>.</p>
+    <p style="margin:0 0 8px;">
+      <a href="${NEWSLETTER_SITE}/blog/" style="display:inline-block;background:#1B423C;color:#FEFAF1;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:10px;">Leer el blog</a>
+    </p>
+    <p style="margin:18px 0 0;font-size:14px;color:#5B6F69;">Si en algún momento no querés seguir, te das de baja en un clic.</p>
   `;
   const html = wrapEmailHtml({
     previewText: 'Ya estás en el newsletter de Fase Viva.',
@@ -173,7 +178,7 @@ export function welcomeEmail({ email, name, origin }) {
     'Gracias por sumarte al newsletter de Fase Viva.',
     'Vas a recibir guías prácticas de electricidad, seguridad eléctrica, domótica y Home Assistant. Textos claros, sin humo y sin spam.',
     '',
-    `Blog: ${NEWSLETTER_SITE}`,
+    `Blog: ${NEWSLETTER_SITE}/blog/`,
     `Instagram: ${NEWSLETTER_INSTAGRAM} (@faseviva.ok)`,
     `YouTube: ${NEWSLETTER_YOUTUBE} (@fasevivaok)`,
     '',

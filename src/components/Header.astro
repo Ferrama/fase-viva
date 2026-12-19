@@ -2,19 +2,19 @@
 import NavLinks from './NavLinks.astro';
 ---
 
-<header class="no-print sticky top-0 z-40 border-b border-line bg-cream">
-  <div class="wrap flex items-center justify-between gap-4 py-3">
+<header class="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
     <a href="/" class="flex min-h-11 items-center gap-3">
       <img
         src="/brand/icono.svg"
         alt=""
         width="600"
         height="275"
-        class="h-8 w-auto"
+        class="h-[2.125rem] w-auto"
         decoding="async"
       />
       <span class="flex flex-col gap-1">
-        <span class="text-[0.8rem] font-light leading-none tracking-[0.18em] sm:text-sm sm:tracking-[0.22em]">
+        <span class="font-display text-[0.8rem] font-light leading-none tracking-[0.18em] text-green sm:text-sm sm:tracking-[0.22em]">
           FASE VIVA
         </span>
         <span class="h-px w-full bg-gold" aria-hidden="true"></span>
@@ -25,17 +25,22 @@ import NavLinks from './NavLinks.astro';
       <NavLinks variant="row" />
     </nav>
 
+    <div class="hidden items-center gap-3 md:flex">
+      <a class="btn-primary" href="/newsletter/">Suscribite</a>
+    </div>
+
     <details class="md:hidden">
       <summary class="menu-button flex h-11 w-11 cursor-pointer items-center justify-center">
         <span class="sr-only">Menú</span>
         <span class="menu-icon" aria-hidden="true"></span>
       </summary>
       <nav
-        class="absolute inset-x-0 top-full z-50 border-b border-line bg-cream shadow-[0_18px_40px_rgba(27,66,60,0.12)]"
+        class="absolute inset-x-0 top-full z-50 border-b border-line bg-white shadow-[0_18px_40px_rgba(27,66,60,0.12)]"
         aria-label="Principal"
       >
         <div class="wrap py-2">
           <NavLinks variant="stack" />
+          <a class="btn-primary mt-2 mb-3 w-full" href="/newsletter/">Suscribite</a>
         </div>
       </nav>
     </details>

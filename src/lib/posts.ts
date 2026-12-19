@@ -63,9 +63,25 @@ export function postPath(id: string) {
   return `/blog/${id}/`;
 }
 
+export function resumenItems(post: Post) {
+  const raw = post.data.resumen ?? post.data.summary;
+  if (Array.isArray(raw)) {
+    return raw.map((item) => item.trim()).filter(Boolean);
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    const lines = raw
+      .split(/\n+/)
+      .map((line) => line.replace(/^[-*•]\s*/, '').trim())
+      .filter(Boolean);
+    return lines.length ? lines : [raw.trim()];
+  }
+  return [post.data.description];
+}
+
 export function readingMinutes(post: Post) {
   const faq = (post.data.faq ?? []).map((item) => `${item.q} ${item.a}`).join(' ');
-  const source = `${post.body ?? ''} ${faq}`
+  const resumen = resumenItems(post).join(' ');
+  const source = `${post.body ?? ''} ${faq} ${resumen}`
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
     .replace(/\[[^\]]*]\([^)]*\)/g, ' ')

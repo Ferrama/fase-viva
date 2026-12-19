@@ -13,35 +13,37 @@ import { nav, site, social } from '../config/site';
         class="h-auto w-52"
         decoding="async"
       />
-      <p class="mt-5 max-w-sm font-serif text-lg leading-relaxed">
+      <p class="mt-5 max-w-sm text-base leading-relaxed text-cream/90">
         {site.tagline}. Una marca nueva: primero el blog, después la obra.
       </p>
     </div>
     <nav aria-label="Pie">
-      <p class="text-xs font-light uppercase tracking-[0.18em]">Mapa</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cream/70">Mapa</p>
       <ul class="mt-4 space-y-2">
         {
           nav.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a class="inline-flex min-h-11 min-w-11 items-center" href={item.href}>
+                {item.label}
+              </a>
             </li>
           ))
         }
         <li>
-          <a href="/newsletter/">Newsletter</a>
+          <a class="inline-flex min-h-11 items-center" href="/newsletter/">Newsletter</a>
         </li>
       </ul>
     </nav>
     <div>
-      <p class="text-xs font-light uppercase tracking-[0.18em]">La marca</p>
-      <p class="mt-4 font-serif leading-relaxed">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cream/70">La marca</p>
+      <p class="mt-4 text-base leading-relaxed text-cream/90">
         Electricidad, seguridad eléctrica, domótica y Home Assistant. Los servicios de obra se anuncian más adelante.
       </p>
       <ul class="mt-4 space-y-2">
         {
           social.map((item) => (
             <li>
-              <a href={item.href}>
+              <a class="inline-flex min-h-11 items-center" href={item.href}>
                 {item.label}
                 <span class="sr-only"> {item.handle}</span>
               </a>
@@ -49,14 +51,14 @@ import { nav, site, social } from '../config/site';
           ))
         }
       </ul>
-      <p class="mt-4">
-        <a href="/rss.xml">Suscribirse por RSS</a>
+      <p class="mt-2">
+        <a class="inline-flex min-h-11 items-center" href="/rss.xml">Suscribirse por RSS</a>
       </p>
     </div>
   </div>
   <div class="border-t border-gold/60">
     <div class="wrap flex flex-col gap-2 py-5 text-sm leading-relaxed md:flex-row md:items-end md:justify-between">
-      <p>© {new Date().getFullYear()} {site.name} · {site.owner}</p>
+      <p>© {new Date().getFullYear()} {site.name}</p>
       <p class="max-w-md md:text-right">
         La información del blog es general. No reemplaza la revisión de tu instalación ni la normativa que rija en tu lugar.
       </p>

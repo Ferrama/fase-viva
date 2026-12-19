@@ -37,11 +37,6 @@ export function siteGraph() {
     url: origin,
     image: absoluteUrl('/og/home.png'),
     logo: publisherLogo(),
-    founder: {
-      '@type': 'Person',
-      name: site.owner,
-      url: absoluteUrl('/sobre/'),
-    },
     inLanguage: site.locale,
   };
 
@@ -86,9 +81,9 @@ export function articleGraph(post: Post) {
       articleSection: categoryOf(post.data.category).label,
       keywords: post.data.tags.join(', '),
       author: {
-        '@type': 'Person',
-        name: site.owner,
-        url: absoluteUrl('/sobre/'),
+        '@type': 'Organization',
+        name: site.name,
+        url: absoluteUrl('/'),
       },
       publisher: {
         '@type': 'Organization',
