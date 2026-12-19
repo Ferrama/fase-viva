@@ -109,7 +109,7 @@ async function renderCard(relativePath, title, eyebrow) {
 const pages = [
   ['home.png', 'Electricidad y domótica en fase', 'El blog'],
   ['blog.png', 'Notas para cuidar la instalación de tu casa', 'El blog'],
-  ['sobre.png', 'Sobre Fase Viva', 'La marca'],
+  ['sobre.png', 'Sobre Fase Viva', 'Quiénes somos'],
   ['servicios.png', 'Servicios, más adelante', 'Próximamente'],
   ['contacto.png', 'Escribinos', 'Contacto'],
   ['newsletter.png', 'Las próximas notas, en tu mail', 'Newsletter'],

@@ -2,9 +2,8 @@ export const site = {
   name: 'Fase Viva',
   tagline: 'Electricidad y domótica en fase',
   locale: 'es-AR',
-  owner: 'Felipe Machado',
   description:
-    'Electricidad y domótica en fase. Guías claras para hogares: instalaciones, tableros, seguridad y Home Assistant.',
+    'Fase Viva combina electricidad residencial, ingeniería de software y domótica. Guías claras para hogares: instalaciones, tableros, seguridad y Home Assistant.',
 };
 
 /**
